@@ -25,4 +25,5 @@ Ogni release è immutabile e accompagnata da un'attestazione firmata.
 
 ## Licenza
 
-Report e dati: [CC BY 4.0](LICENSE). Liberi di condividere e riutilizzare citando ransomNews. Per esigenze particolari scrivete a desk@ransomnews.online.
+Report e dati: [CC BY 4.0](LICENSE). Liberi di condividere e riutilizzare citando ransomNews.
+Per esigenze particolari, report su misura e data insight scrivete a: desk@ransomnews.online
