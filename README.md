@@ -4,26 +4,24 @@ Report semestrale sulle minacce ransomware, a cura di [ransomNews](https://ranso
 
 ## Ultima edizione
 
-Link permanente, sempre al report più recente:
-
-**[Scarica l'ultimo RedACT](https://github.com/ransomNews/RedACT-reports/releases/latest/download/ransomNews_RedACT_latest.pdf)**
+**[Leggi RedACT 2026 H1](edizioni/ransomNews_RedACT_2026_H1.pdf)** (gennaio - giugno 2026)
 
 ## Tutte le edizioni
 
-| Edizione | Periodo | Pubblicazione | Download | SHA-256 |
+| Edizione | Periodo | Pubblicazione | Leggi | SHA-256 |
 |---|---|---|---|---|
-| 2026 H1 | gen - giu 2026 | 2026-07-27 | [PDF](https://github.com/ransomNews/RedACT-reports/releases/download/ransomNews_RedACT_2026_H1/ransomNews_RedACT_2026_H1.pdf) | `<hash>` |
+| 2026 H1 | gen - giu 2026 | 2026-07-27 | [PDF](edizioni/ransomNews_RedACT_2026_H1.pdf) | `6bfe6d4aabd9dc6762f5e923b51561670103eff861ec24aed1884b9adcbab693` |
 
 Per essere avvisati delle nuove edizioni: [feed delle release](https://github.com/ransomNews/RedACT-reports/releases.atom).
 
-## Verificare un download
+## Verificare un file
 
-Ogni release è immutabile e accompagnata da un'attestazione firmata.
+Ogni edizione è pubblicata anche come release immutabile, con un'attestazione firmata. Il pulsante di download del visualizzatore di GitHub scarica lo stesso file.
 
     shasum -a 256 ransomNews_RedACT_2026_H1.pdf        # confronta con la tabella qui sopra
     gh release verify-asset ransomNews_RedACT_2026_H1 ransomNews_RedACT_2026_H1.pdf --repo ransomNews/RedACT-reports
 
 ## Licenza
 
-Report e dati: [CC BY 4.0](LICENSE). Liberi di condividere e riutilizzare citando ransomNews.
+Report e dati: [CC BY 4.0](LICENSE.md). Liberi di condividere e riutilizzare citando ransomNews.
 Per esigenze particolari, report su misura e data insight scrivete a: desk@ransomnews.online
