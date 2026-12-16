@@ -16,10 +16,9 @@ Per essere avvisati delle nuove edizioni: [feed delle release](https://github.co
 
 ## Verificare un file
 
-Ogni edizione è pubblicata anche come release immutabile, con un'attestazione firmata. Il pulsante di download del visualizzatore di GitHub scarica lo stesso file.
+Ogni edizione è pubblicata anche come [release](https://github.com/ransomNews/RedACT-reports/releases). Il pulsante di download del visualizzatore di GitHub scarica lo stesso file.
 
     shasum -a 256 ransomNews_RedACT_2026_H1.pdf        # confronta con la tabella qui sopra
-    gh release verify-asset ransomNews_RedACT_2026_H1 ransomNews_RedACT_2026_H1.pdf --repo ransomNews/RedACT-reports
 
 ## Licenza
 
