@@ -1,6 +1,7 @@
 name: Release delle edizioni
 
-# Ogni PDF nuovo in edizioni/ diventa una release. L'edizione semestrale più
+# Ogni PDF nuovo in edizioni/ diventa una release. Se un PDF viene sostituito, si
+# aggiorna anche il file nella sua release. L'edizione semestrale più
 # recente viene allegata anche come ransomNews_RedACT_latest.pdf, così il link
 # releases/latest/download/ransomNews_RedACT_latest.pdf funziona sempre.
 
@@ -19,7 +20,7 @@ jobs:
     steps:
       - name: Scarica il repository
         uses: actions/checkout@v4
-      - name: Pubblica le edizioni che non hanno ancora una release
+      - name: Pubblica le edizioni nuove e aggiorna quelle sostituite
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -29,10 +30,7 @@ jobs:
           for pdf in edizioni/ransomNews_RedACT_[0-9][0-9][0-9][0-9]_H[12].pdf; do ultima="$pdf"; done
           for pdf in edizioni/*.pdf; do
             tag="$(basename "$pdf" .pdf)"
-            if gh release view "$tag" >/dev/null 2>&1; then
-              echo "$tag: release già presente, salto"
-              continue
-            fi
+            impronta="$(sha256sum "$pdf" | cut -d' ' -f1)"
             file=("$pdf")
             latest=false
             if [ "$pdf" = "$ultima" ]; then
@@ -40,6 +38,17 @@ jobs:
               file+=(ransomNews_RedACT_latest.pdf)
               latest=true
             fi
+            if gh release view "$tag" >/dev/null 2>&1; then
+              attuale="$(gh release download "$tag" --pattern "$tag.pdf" --output - | sha256sum | cut -d' ' -f1)"
+              if [ "$attuale" = "$impronta" ]; then
+                echo "$tag: release già aggiornata, salto"
+                continue
+              fi
+              echo "$tag: il PDF è cambiato, aggiorno la release"
+              gh release upload "$tag" "${file[@]}" --clobber
+              gh release edit "$tag" --notes "SHA-256: $impronta (file sostituito il $(date -u +%F))"
+              continue
+            fi
             gh release create "$tag" "${file[@]}" --target "$GITHUB_SHA" --title "$tag" \
-              --notes "SHA-256: $(sha256sum "$pdf" | cut -d' ' -f1)" --latest="$latest"
+              --notes "SHA-256: $impronta" --latest="$latest"
           done
