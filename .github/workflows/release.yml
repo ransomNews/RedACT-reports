@@ -4,6 +4,8 @@ name: Release delle edizioni
 # aggiorna anche il file nella sua release. L'edizione semestrale più
 # recente viene allegata anche come ransomNews_RedACT_latest.pdf, così il link
 # releases/latest/download/ransomNews_RedACT_latest.pdf funziona sempre.
+# Alla fine si aggiorna anche il README (link all'ultima edizione, riga nella
+# tabella, impronta SHA-256): chi pubblica carica solo il PDF.
 
 on:
   push:
@@ -13,6 +15,11 @@ on:
 
 permissions:
   contents: write
+
+# Due PDF caricati di fila: il secondo giro aspetta che finisca il primo.
+concurrency:
+  group: edizioni
+  cancel-in-progress: false
 
 jobs:
   release:
@@ -52,3 +59,27 @@ jobs:
             gh release create "$tag" "${file[@]}" --target "$GITHUB_SHA" --title "$tag" \
               --notes "SHA-256: $impronta" --latest="$latest"
           done
+      - name: Aggiorna il README
+        run: |
+          set -euo pipefail
+          # Parte dal main di adesso, nel caso qualcuno abbia appena cambiato il README.
+          git fetch --quiet origin +refs/heads/main:refs/remotes/origin/main
+          git checkout --quiet -B main origin/main
+          python3 .github/scripts/aggiorna_readme.py
+          if git diff --quiet -- README.md; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet -m "README aggiornato dalle edizioni" -- README.md
+          for prova in 1 2 3; do
+            if git push --quiet origin main; then
+              exit 0
+            fi
+            if ! git pull --quiet --rebase origin main; then
+              git rebase --abort || true
+              break
+            fi
+          done
+          echo "::error file=README.md::Non riesco a salvare il README su main: aggiornalo a mano."
+          exit 1
